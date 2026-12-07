@@ -115,9 +115,9 @@ class Resp:
 
 
 class ProxyHarness:
-    def __init__(self, tmp_path, ups: dict[str, FakeUpstream], **over):
+    def __init__(self, tmp_path, ups: dict[str, FakeUpstream], pki=None, **over):
         self.tmp = tmp_path
-        self.crt, self.key, self.ca = shared_pki()
+        self.crt, self.key, self.ca = pki or shared_pki()
         self.port = free_port()
         c = conf(**{"listen.port": self.port, "tls.cert_file": str(self.crt), "tls.key_file": str(self.key), **over})
         for n, u in ups.items():
@@ -179,9 +179,9 @@ class ProxyHarness:
 class Stack:
     """Six fake upstreams plus a Proxy."""
 
-    def __init__(self, tmp_path, tokens=None, **over):
+    def __init__(self, tmp_path, tokens=None, pki=None, **over):
         self.ups = {n: FakeUpstream(n, tokens) for n in NAMES}
-        self.proxy = ProxyHarness(tmp_path, self.ups, **over)
+        self.proxy = ProxyHarness(tmp_path, self.ups, pki=pki, **over)
 
     def seen(self):
         return {n: [(r["method"], r["target"]) for r in u.requests] for n, u in self.ups.items() if u.requests}
