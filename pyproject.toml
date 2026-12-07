@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finnproxy"
+version = "0.1.0"
+description = "Proxy (S6): the one TLS listener of the Finn Server; forwards an allow-list of 42 routes to the loopback services and nothing else"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1"]
+
+[project.scripts]
+finnproxy = "finnproxy.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+finnproxy = ["allowlist.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["unit: pure offline tests"]
