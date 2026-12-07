@@ -5,7 +5,6 @@ dependency (PENDING-DEP, see README). HTTP/1.1 requests, one request per connect
 """
 from __future__ import annotations
 
-import http.client
 import select
 import socket
 import ssl
