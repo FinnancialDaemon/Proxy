@@ -54,7 +54,7 @@ Next steps (yours; none was run here):
   1. Certificate: a private CA run by you is the documented default (docs/server/proxy.md section 6, PENDING-CERT). Put the chain
      and the key in $H/secrets/; the key must be mode 600 and owned by the user that runs the Proxy.
   2. $H/proxy.toml (mode 600). EVERY value is yours; the program starts only when all of them are set and names what is missing.
-     Skeleton (replace each <...>; the six upstream ports are the services' own, nothing else has a default):
+     Skeleton (replace each <...>; the seven upstream ports are the services' own, nothing else has a default):
 
        [listen]
        address = "<one private IP: 10/8, 172.16/12, 192.168/16, 100.64/10, fc00::/7, fe80::/10, or loopback for tests>"
@@ -72,6 +72,7 @@ Next steps (yours; none was run here):
        eventhub = "127.0.0.1:8704"
        desk = "127.0.0.1:8706"
        registrar = "127.0.0.1:8707"
+       predictor = "127.0.0.1:8708"
        [coverage]
        mode = "curated"
        public_lists = ["universe", "priority", "benchmarks"]

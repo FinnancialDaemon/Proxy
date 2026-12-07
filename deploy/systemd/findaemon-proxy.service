@@ -1,11 +1,11 @@
-# FinnancialDaemon Proxy (S6: the Server's one TLS listener; allow-list of 42 routes to the loopback services)
+# FinnancialDaemon Proxy (S6: the Server's one TLS listener; allow-list of 46 routes to the loopback services)
 # Template: InfraSetup's setup.sh fills the placeholders and installs it as /etc/systemd/system/findaemon-proxy.service.
 # Remote mode only: install it only when @FINDAEMON_HOME@/proxy/proxy.toml exists. This file is a template kept in this repo;
 # nothing here was installed or run, and InfraSetup is not modified by it.
 # No secrets in this file: the certificate key is a mode-600 file under @FINDAEMON_HOME@/proxy/secrets/ (owned by the service user).
 [Unit]
-Description=FinnancialDaemon Proxy (TLS allow-list in front of the six Server APIs)
-After=network-online.target postgresql.service findaemon-eventhub.service findaemon-datafeeder.service findaemon-newsfeeder.service findaemon-screener.service findaemon-registrar-hub.service findaemon-desk.service
+Description=FinnancialDaemon Proxy (TLS allow-list in front of the seven Server APIs)
+After=network-online.target postgresql.service findaemon-eventhub.service findaemon-datafeeder.service findaemon-newsfeeder.service findaemon-screener.service findaemon-registrar-hub.service findaemon-desk.service findaemon-predictor.service
 Wants=network-online.target
 PartOf=findaemon.target
 StartLimitIntervalSec=300
@@ -31,7 +31,7 @@ StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=findaemon-proxy
 
-# --- network: loopback (the six upstreams) plus the owner's private network ranges. NO DEFAULT: the owner sets them at install.
+# --- network: loopback (the seven upstreams) plus the owner's private network ranges. NO DEFAULT: the owner sets them at install.
 # The listener's address is one private IP in proxy.toml (listen.address); the ranges below are who may talk to it.
 IPAddressDeny=any
 IPAddressAllow=localhost @PROXY_ALLOW_NETWORKS@

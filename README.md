@@ -1,6 +1,6 @@
 # Proxy (S6)
 
-The Finn Server's one TLS listener (Remote mode). It forwards the 42 routes of `Blueprints/docs/proxy.md` v0.3 section 4 (39 `GET`, 3 `POST`) to the six loopback APIs and refuses everything else. Design: `Blueprints/docs/server/proxy.md`, bound by `design.md` v2.0 section 4.6 S6 (P1 to P11). **Status 2026-12-06: built and tested offline (fake loopback upstreams). Not run against the real services, not installed anywhere.**
+The Finn Server's one TLS listener (Remote mode). It forwards the 46 routes of `Blueprints/docs/proxy.md` v0.4 section 4 (43 `GET`, 3 `POST`) to the seven loopback APIs and refuses everything else. Design: `Blueprints/docs/server/proxy.md`, bound by `design.md` v2.1 section 4.6 S6 (P1 to P11). **Status 2026-12-06: built and tested offline (fake loopback upstreams). Not run against the real services, not installed anywhere.**
 
 ## Install
 
@@ -14,7 +14,7 @@ Commands: `finnproxy [--home DIR] serve | start | stop | status | reload | confi
 
 ## What it does
 
-- Path prefix per service (`/datafeeder`, `/newsfeeder`, `/screener`, `/eventhub`, `/desk`, `/registrar`), stripped before forwarding; method, path, query, body and `Authorization` unchanged. Only `Authorization`, `Accept`, `Content-Type` (the three POSTs), `Last-Event-ID` (EH2) are forwarded.
+- Path prefix per service (`/datafeeder`, `/newsfeeder`, `/screener`, `/eventhub`, `/desk`, `/registrar`, `/predictor`), stripped before forwarding; method, path, query, body and `Authorization` unchanged. Only `Authorization`, `Accept`, `Content-Type` (the three POSTs), `Last-Event-ID` (EH2) are forwarded.
 - Refused: every other method and route (403 `route_not_allowed`), unknown prefix or Host (404 `not_found`), a body where none is allowed or over its cap (413; EH5 1 KiB, SC9 and DS2 256 bytes), malformed framing (400).
 - P10: public lists only; P11: after the configured number of upstream 401s from one address inside the configured window, that address is answered 429 `rate_limited` for the rest of the window.
 - SSE (EH2) is relayed as it arrives, with per-address and total stream caps and dead-peer detection. One request per connection, `Connection: close` both ways.

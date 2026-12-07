@@ -116,6 +116,7 @@ def test_only_the_three_posts_cross_with_their_body(st):
     assert [r["body"] for r in st.ups["desk"].requests] == [body]
     assert [r["body"] for r in st.ups["eventhub"].requests] == [b'{"last_id": 5}']
     for path in ("/eventhub/v1/events", "/desk/v1/submissions/" + "123e4567-e89b-12d3-a456-426614174000", "/registrar/v1/theses",
+                 "/predictor/v1/scores", "/predictor/v1/scores/t1", "/predictor/v1/models",
                  "/datafeeder/v1/bars/NVDA", "/newsfeeder/v1/news", "/screener/v1/ideas", "/eventhub/v1/watch"):
         assert st.proxy.request("POST", path, body=b"{}").status == 403
     assert sum(len(u.requests) for u in st.ups.values()) == 3

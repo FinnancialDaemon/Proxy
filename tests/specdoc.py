@@ -7,13 +7,16 @@ import pytest
 
 BLUEPRINTS = Path(os.environ.get("BLUEPRINTS_DIR", Path(__file__).resolve().parents[2] / "Blueprints"))
 PROXY_MD = BLUEPRINTS / "docs" / "proxy.md"
-PREFIX_OF = {"DF": "/datafeeder", "NF": "/newsfeeder", "SC": "/screener", "EH": "/eventhub", "DS": "/desk", "RG": "/registrar"}
+PREFIX_OF = {"DF": "/datafeeder", "NF": "/newsfeeder", "SC": "/screener", "EH": "/eventhub", "DS": "/desk", "RG": "/registrar", "PD": "/predictor"}
 
 
 def spec_text() -> str:
     if not PROXY_MD.is_file():
         pytest.skip(f"spec not found: {PROXY_MD}")
-    return PROXY_MD.read_text(encoding="utf-8")
+    text = PROXY_MD.read_text(encoding="utf-8")
+    if "/predictor/v1/" not in text:
+        pytest.skip("spec is older than v0.4: it does not list the Predictor routes yet (design.md v2.1 P2, IF-B8)")
+    return text
 
 
 def spec_block_lines() -> list[str]:

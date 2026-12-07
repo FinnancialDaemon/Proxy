@@ -55,6 +55,8 @@ REFUSED = [  # docs/proxy.md section 5
     ("POST", "/desk/v1/submissions/" + UUID), ("GET", "/desk/v1/submissions"),
     ("POST", "/registrar/v1/ingest"), ("POST", "/registrar/v1/theses"), ("POST", "/registrar/v1/theses/t1/track"),
     ("GET", "/registrar/v1/theses/t1/submitter"), ("GET", "/registrar/v1/release"),
+    ("POST", "/predictor/v1/scores"), ("POST", "/predictor/v1/models"), ("GET", "/predictor/v1/train"),
+    ("GET", "/predictor/v1/tokens"), ("GET", "/predictor/v1/scores/a.b"), ("GET", "/predictor/v1/models/m1"),
     ("GET", "/screener/v1/coverage"),
     ("GET", "/datafeeder/v1/admin/tokens"), ("GET", "/eventhub/v1/admin/x"), ("POST", "/datafeeder/v1/tokens"),
     ("GET", "/datafeeder/v1/tokens"), ("GET", "/datafeeder/docs"), ("GET", "/datafeeder/openapi.json"),

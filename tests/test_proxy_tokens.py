@@ -4,8 +4,8 @@ import json
 
 import pytest
 
-SERVICES = {"datafeeder": "df", "newsfeeder": "nf", "screener": "sc", "eventhub": "eh", "desk": "ds", "registrar": "rg"}
-# seven tokens per user: <user>.<service>; eventhub has two consumers (waker, alerts)
+SERVICES = {"datafeeder": "df", "newsfeeder": "nf", "screener": "sc", "eventhub": "eh", "desk": "ds", "registrar": "rg", "predictor": "pd"}
+# eight tokens per user: <user>.<service>; eventhub has two consumers (waker, alerts)
 USERS = ("ana", "bo")
 
 
@@ -29,7 +29,7 @@ def st(stack):
 
 ROUTE_FOR = {"datafeeder": "/datafeeder/v1/symbols", "newsfeeder": "/newsfeeder/v1/news", "screener": "/screener/v1/ideas",
              "eventhub": "/eventhub/v1/kinds", "desk": "/desk/v1/submissions/123e4567-e89b-12d3-a456-426614174000",
-             "registrar": "/registrar/v1/theses"}
+             "registrar": "/registrar/v1/theses", "predictor": "/predictor/v1/scores/t1"}
 
 
 @pytest.mark.parametrize("user", USERS)

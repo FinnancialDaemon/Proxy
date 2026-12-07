@@ -9,7 +9,7 @@ import re
 from dataclasses import dataclass
 from importlib import resources
 
-PREFIX_BY_ID = {"DF": "/datafeeder", "NF": "/newsfeeder", "SC": "/screener", "EH": "/eventhub", "DS": "/desk", "RG": "/registrar"}
+PREFIX_BY_ID = {"DF": "/datafeeder", "NF": "/newsfeeder", "SC": "/screener", "EH": "/eventhub", "DS": "/desk", "RG": "/registrar", "PD": "/predictor"}
 PREFIXES = tuple(PREFIX_BY_ID.values())
 PUBLIC_LISTS = ("universe", "priority", "benchmarks")
 
@@ -20,7 +20,8 @@ _IDS = (
     "SC1 SC2 SC3 SC4 SC5 SC6 SC7 SC8 SC9 "
     "EH1 EH3 EH2 EH4 EH5 EH6 "
     "DS1 DS2 DS3 "
-    "RG1 RG2 RG3 RG4 RG5 RG6 RG7"
+    "RG1 RG2 RG3 RG4 RG5 RG6 RG7 "
+    "PD1 PD2 PD3 PD4"
 ).split()
 _INSPECT_LIST = {"NF2", "NF3"}
 STREAM_ID = "EH2"

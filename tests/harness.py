@@ -13,7 +13,7 @@ from finnproxy import config as cfgmod
 from finnproxy.server import ProxyServer
 from pki import shared_pki
 
-NAMES = ["datafeeder", "newsfeeder", "screener", "eventhub", "desk", "registrar"]
+NAMES = ["datafeeder", "newsfeeder", "screener", "eventhub", "desk", "registrar", "predictor"]
 
 
 def free_port() -> int:

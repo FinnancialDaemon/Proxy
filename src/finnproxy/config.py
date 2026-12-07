@@ -22,7 +22,7 @@ CONFIG_NAME = "proxy.toml"
 SERVICE_LOCKOUT = 10          # the services' own failed-token lockout (EventHub): the Proxy's threshold must stay below it
 PRIVATE_NETS = [ipaddress.ip_network(n) for n in (
     "127.0.0.0/8", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "fc00::/7", "fe80::/10")]
-UPSTREAM_NAMES = ("datafeeder", "newsfeeder", "screener", "eventhub", "desk", "registrar")
+UPSTREAM_NAMES = ("datafeeder", "newsfeeder", "screener", "eventhub", "desk", "registrar", "predictor")
 OPTIONAL = {"upstreams.newsfeeder", "tls.client_ca_file"}
 
 # kind: pint (positive int), pnum (positive number), str, strs (non-empty list of str)

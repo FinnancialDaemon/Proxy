@@ -37,5 +37,5 @@ def test_unit_template_follows_infrasetup_conventions_and_sets_no_network_defaul
                    "IPAddressDeny=any", "IPAddressAllow=localhost @PROXY_ALLOW_NETWORKS@", "CapabilityBoundingSet=\n",
                    "NoNewPrivileges=yes", "WantedBy=findaemon.target"):
         assert needle in t, needle
-    for u in ("eventhub", "datafeeder", "newsfeeder", "screener", "registrar-hub", "desk"):
+    for u in ("eventhub", "datafeeder", "newsfeeder", "screener", "registrar-hub", "desk", "predictor"):
         assert f"findaemon-{u}.service" in t.split("\n")[8] or f"findaemon-{u}.service" in t

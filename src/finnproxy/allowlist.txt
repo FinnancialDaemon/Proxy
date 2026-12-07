@@ -45,3 +45,8 @@ GET  /registrar/v1/theses/{thesis_id}/events
 GET  /registrar/v1/theses/{thesis_id}/outcome
 GET  /registrar/v1/stats
 GET  /registrar/v1/gate
+
+GET  /predictor/v1/health
+GET  /predictor/v1/scores
+GET  /predictor/v1/scores/{thesis_id}
+GET  /predictor/v1/models
