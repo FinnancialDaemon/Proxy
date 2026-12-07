@@ -31,3 +31,7 @@ def error_body(code: str, now: datetime | None = None) -> bytes:
     body = {"code": code, "reason": ERRORS[code][1], "rule": "proxy",
             "as_of": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
     return json.dumps(body, separators=(",", ":")).encode()
+
+
+class ConfigError(Exception):
+    """A configuration problem. The message names the key (or file) and never holds a secret."""
