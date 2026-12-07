@@ -15,3 +15,17 @@ def no_network(monkeypatch):
         return real(self, address, *a, **k)
 
     monkeypatch.setattr(socket.socket, "connect", guard)
+
+
+@pytest.fixture
+def stack(tmp_path):
+    from harness import Stack
+    made = []
+
+    def make(**kw):
+        s = Stack(tmp_path, **kw)
+        made.append(s)
+        return s
+    yield make
+    for s in made:
+        s.stop()
