@@ -1,0 +1,68 @@
+# FinnancialDaemon Proxy (S6: the Server's one TLS listener; allow-list of 46 routes to the loopback services)
+# Template: InfraSetup's setup.sh fills the placeholders and installs it as /etc/systemd/system/findaemon-proxy.service.
+# Remote mode only: install it only when @FINDAEMON_HOME@/proxy/proxy.toml exists. This file is a template kept in this repo;
+# nothing here was installed or run, and InfraSetup is not modified by it.
+# No secrets in this file: the certificate key is a mode-600 file under @FINDAEMON_HOME@/proxy/secrets/ (owned by the service user).
+[Unit]
+Description=FinnancialDaemon Proxy (TLS allow-list in front of the seven Server APIs)
+After=network-online.target postgresql.service findaemon-eventhub.service findaemon-datafeeder.service findaemon-newsfeeder.service findaemon-screener.service findaemon-registrar-hub.service findaemon-desk.service findaemon-predictor.service
+Wants=network-online.target
+PartOf=findaemon.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=@USER@
+Group=@USER@
+WorkingDirectory=@FINDAEMON_HOME@
+Environment=FINDAEMON_HOME=@FINDAEMON_HOME@
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=@CODE_DIR@/Proxy/.venv/bin/finnproxy --home @FINDAEMON_HOME@/proxy serve
+# SIGHUP reloads proxy.toml and the certificate pair without closing connections (a failed reload keeps the old ones)
+ExecReload=/bin/kill -HUP $MAINPID
+
+Restart=on-failure
+RestartSec=5s
+
+# Logs go to journald and hold only fixed event codes (no path, query, token or address): journalctl -u findaemon-proxy -f
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=findaemon-proxy
+
+# --- network: loopback (the seven upstreams) plus the owner's private network ranges. NO DEFAULT: the owner sets them at install.
+# The listener's address is one private IP in proxy.toml (listen.address); the ranges below are who may talk to it.
+IPAddressDeny=any
+IPAddressAllow=localhost @PROXY_ALLOW_NETWORKS@
+
+# --- hardening (the same block as findaemon-datafeeder.service; test with `systemd-analyze security UNIT`)
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+# only the Proxy's own folder is writable (pid file, stats.json)
+ReadWritePaths=@FINDAEMON_HOME@/proxy
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# port at or above 1024: no capability is needed. A port below 1024 would need AmbientCapabilities=CAP_NET_BIND_SERVICE and the
+# matching bounding set: an explicit deviation the owner records.
+CapabilityBoundingSet=
+UMask=0077
+#MemoryMax=512M
+#TasksMax=512
+
+[Install]
+WantedBy=findaemon.target

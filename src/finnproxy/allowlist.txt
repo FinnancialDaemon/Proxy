@@ -1,0 +1,52 @@
+GET  /datafeeder/v1/health
+GET  /datafeeder/v1/symbols
+GET  /datafeeder/v1/bars/{symbol}
+GET  /datafeeder/v1/bars
+GET  /datafeeder/v1/quotes/{symbol}
+GET  /datafeeder/v1/adjustments
+GET  /datafeeder/v1/lists/{name ∈ universe, priority, benchmarks}
+GET  /datafeeder/v1/earnings
+GET  /datafeeder/v1/earnings/calendar
+GET  /datafeeder/v1/futures
+
+GET  /newsfeeder/v1/health
+GET  /newsfeeder/v1/news
+GET  /newsfeeder/v1/tickers/{symbol}/news
+GET  /newsfeeder/v1/news/search
+GET  /newsfeeder/v1/news/{id}
+GET  /newsfeeder/v1/lists/{name ∈ universe, priority, benchmarks}
+GET  /newsfeeder/v1/counts
+
+GET  /screener/v1/health
+GET  /screener/v1/ideas
+GET  /screener/v1/ideas/{idea_id}
+GET  /screener/v1/ideas/{idea_id}/grades
+GET  /screener/v1/grades
+GET  /screener/v1/profiles
+GET  /screener/v1/runs
+GET  /screener/v1/ticker-requests
+POST /screener/v1/ticker-requests            body <= 256 bytes
+
+GET  /eventhub/v1/health
+GET  /eventhub/v1/events
+GET  /eventhub/v1/events/stream
+GET  /eventhub/v1/cursor
+POST /eventhub/v1/cursor                     body <= 1 KiB
+GET  /eventhub/v1/kinds
+
+GET  /desk/v1/health
+POST /desk/v1/submissions                    body <= 256 bytes
+GET  /desk/v1/submissions/{id}
+
+GET  /registrar/v1/health
+GET  /registrar/v1/theses
+GET  /registrar/v1/theses/{thesis_id}
+GET  /registrar/v1/theses/{thesis_id}/events
+GET  /registrar/v1/theses/{thesis_id}/outcome
+GET  /registrar/v1/stats
+GET  /registrar/v1/gate
+
+GET  /predictor/v1/health
+GET  /predictor/v1/scores
+GET  /predictor/v1/scores/{thesis_id}
+GET  /predictor/v1/models
