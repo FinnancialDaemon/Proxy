@@ -103,7 +103,8 @@ def test_reload_applies_new_limits_but_not_a_new_listen_address(tmp_path):
     try:
         h = stk.proxy
         c = dict(h.conf)
-        c["limits"] = {**c["limits"], "per_ip_burst": 1}
+        c["limits"] = {**c["limits"], "per_ip_burst": 1,
+                       "per_ip_requests_per_minute": 60}
         h.cfg_path.write_text(to_toml(c))
         assert h.server.reload()
         assert [h.get("/datafeeder/v1/health").status for _ in range(2)] == [200, 429]
